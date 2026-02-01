@@ -1,74 +1,74 @@
 ---
 name: planner
-description: リクエストに応じてplan.mdに計画書を作成するスキル。ユーザーが「計画を立てて」「plan.mdを作って」「プロジェクト計画」「実装計画」などと言ったときに使用する。目的、スコープ、タスク分解、依存関係、リスク、マイルストーンを含む包括的な計画書を生成する。
+description: A skill that creates a plan document in plan.md based on requests. Use when the user says things like "create a plan", "make a plan.md", "project plan", "implementation plan", etc. Generates a comprehensive plan including objectives, scope, task breakdown, dependencies, risks, and milestones.
 ---
 
 # Planner
 
-リクエストを分析し、カレントディレクトリにplan.mdを作成する。
+Analyze the request and create plan.md in the current directory.
 
-## 計画書作成ワークフロー
+## Plan Creation Workflow
 
-### 1. リクエストの分析
+### 1. Request Analysis
 
-ユーザーのリクエストから以下を抽出:
-- 達成したいゴール
-- 制約条件
-- 既存のコードベース/コンテキスト（あれば）
+Extract the following from the user's request:
+- The goal to achieve
+- Constraints
+- Existing codebase/context (if any)
 
-### 2. plan.mdの作成
+### 2. Creating plan.md
 
-以下の構造でplan.mdを作成:
+Create plan.md with the following structure:
 
 ```markdown
-# 計画: [タイトル]
+# Plan: [Title]
 
-## 目的
-[このプロジェクト/タスクで達成したいこと]
+## Objective
+[What this project/task aims to achieve]
 
-## スコープ
-### 含まれるもの
-- [実装する機能・作業]
+## Scope
+### Included
+- [Features/work to implement]
 
-### 含まれないもの
-- [今回は対象外とする事項]
+### Excluded
+- [Items out of scope for this iteration]
 
-## タスク分解
+## Task Breakdown
 
-### フェーズ1: [フェーズ名]
-- [ ] タスク1.1: [内容]
-- [ ] タスク1.2: [内容]
+### Phase 1: [Phase Name]
+- [ ] Task 1.1: [Description]
+- [ ] Task 1.2: [Description]
 
-### フェーズ2: [フェーズ名]
-- [ ] タスク2.1: [内容]
-  - 依存: タスク1.1
-- [ ] タスク2.2: [内容]
+### Phase 2: [Phase Name]
+- [ ] Task 2.1: [Description]
+  - Depends on: Task 1.1
+- [ ] Task 2.2: [Description]
 
-## 依存関係
-[タスク間の依存関係を明示]
+## Dependencies
+[Explicitly state dependencies between tasks]
 
-## リスクと対策
-| リスク | 影響度 | 対策 |
-|--------|--------|------|
-| [リスク1] | 高/中/低 | [対策] |
+## Risks and Mitigation
+| Risk | Impact | Mitigation |
+|------|--------|------------|
+| [Risk 1] | High/Medium/Low | [Mitigation] |
 
-## マイルストーン
-| マイルストーン | 完了条件 |
-|----------------|----------|
-| [MS1] | [条件] |
+## Milestones
+| Milestone | Completion Criteria |
+|-----------|---------------------|
+| [MS1] | [Criteria] |
 
-## 備考
-[その他の注意事項]
+## Notes
+[Other considerations]
 ```
 
-### 3. 確認
+### 3. Review
 
-plan.md作成後、ユーザーに内容を確認してもらう。
+After creating plan.md, ask the user to review the contents.
 
-## ガイドライン
+## Guidelines
 
-- タスクは具体的かつ実行可能な粒度で記述
-- なるべくコマンドを詳細に記述する
-- 依存関係を明確にして実行順序がわかるようにする
-- リスクは現実的に起こりうるものを記載
-- マイルストーンは検証可能な完了条件を設定
+- Describe tasks at a specific and actionable granularity
+- Describe commands in as much detail as possible
+- Clarify dependencies so the execution order is clear
+- List risks that are realistically likely to occur
+- Set verifiable completion criteria for milestones
